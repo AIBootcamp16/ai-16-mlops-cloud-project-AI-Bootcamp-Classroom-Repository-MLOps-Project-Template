@@ -29,19 +29,47 @@
 
 ## 📁 프로젝트 구조
 ```
-├── code
-│   ├── jupyter_notebooks
-│   │   └── model_train.ipynb
-│   └── train.py
-├── docs
-│   ├── pdf
-│   │   └── (Template) [패스트캠퍼스] Upstage AI Lab 1기_그룹 스터디 .pptx
-│   └── paper
-└── input
-    └── data
-        ├── eval
-        └── train
+├── .github/                    # GitHub Actions 워크플로우
+│   └── workflows/
+├── api/                        # FastAPI 애플리케이션
+│   ├── main.py                 # FastAPI 메인 앱
+│   └── Dockerfile              # FastAPI Dockerfile
+├── src/                        # 공통 소스 코드
+│   ├── data/                   # 데이터 관련 패키지
+│   ├── models/                 # ML 모델 학습 및 평가 관련 패키지
+│   └── utils/                  # 유틸리티 패키지
+├── tests/                      # 테스트
+├── notebooks/                  # Jupyter 노트북
+│   ├── fonts/                  # ttf 파일 모음 directory
+│   └── notebook_template.ipynb # Jupyter Notebook Template
+├── docs/                       # 문서
+├── .env.example                # 환경 변수 예시
+├── .dockerignore               # Docker ignore 파일
+├── .gitignore                  # Git ignore 파일
+├── docker-compose.yml          # Docker Compose file
+├── pyproject.toml              # 메인 Poetry 설정
+└── README.md                   # 프로젝트 README
+
 ```
+
+<br>
+# 1. main 브랜치로 전환
+git checkout main
+git pull
+
+# 2. 프로덕션 이미지 빌드 (소스코드 포함)
+docker build \
+  --target collector \
+  -t weather-collector:v1.0.0 \
+  -f Dockerfile.multi .
+
+# 3. 테스트
+docker run --env-file .env weather-collector:v1.0.0
+
+# 4. 이미지 레지스트리에 푸시
+docker tag weather-collector:v1.0.0 your-registry/weather-collector:v1.0.0
+docker push your-registry/weather-collector:v1.0.0
+<br>
 
 <br>
 
